@@ -10,7 +10,7 @@ build-backend = "scikit_build_core.build"
 BUILD_SDK = "OFF"
 
 [project]
-name = "basic-project"
+name = "vtk-fixed"
 version = "1.2.3"
 dependencies = ["vtk==9.6.2"]
 

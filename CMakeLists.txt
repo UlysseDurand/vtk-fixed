@@ -16,7 +16,7 @@ find_package(VTK REQUIRED)
 # List of our VTK-based modules to build
 # While not forced to use a variable, this makes everything easier as most helper's functions will
 # ask for the full modules list. This example only has a single module.
-set(modules FixedRemoteInteractionAdapter::FixedRemoteInteractionAdapter)
+set(modules FixedWebCore::FixedWebCore)
 
 # Helper can build two types of wheels:
 # - A runtime wheel: the default, it only installs what is required to import the library and use it from Python code

@@ -1,7 +1,7 @@
 NAME
-  FixedRemoteInteractionAdapter::FixedRemoteInteractionAdapter
+  FixedWebCore::FixedWebCore
 LIBRARY_NAME
-  vtkFixedRemoteInteractionAdapter
+  vtkFixedWebCore
 SPDX_LICENSE_IDENTIFIER
   BSD-3-Clause
 SPDX_COPYRIGHT_TEXT
@@ -9,6 +9,3 @@ SPDX_COPYRIGHT_TEXT
 DEPENDS
   VTK::CommonCore
   VTK::RenderingCore
-PRIVATE_DEPENDS
-  VTK::IOXML
-
