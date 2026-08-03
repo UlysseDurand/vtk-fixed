@@ -1,0 +1,3 @@
+vtk_module_add_module(FixedRemoteInteractionAdapter::FixedRemoteInteractionAdapter
+  CLASSES vtkFixedRemoteInteractionAdapter
+)
