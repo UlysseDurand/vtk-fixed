@@ -12,7 +12,7 @@ BUILD_SDK = "OFF"
 [project]
 name = "vtk-fixed"
 version = "1.2.3"
-dependencies = ["vtk==9.6.2"]
+dependencies = ["vtk==9.6.0"]
 
 [[tool.uv.index]]
 name = "vtk-sdk"
