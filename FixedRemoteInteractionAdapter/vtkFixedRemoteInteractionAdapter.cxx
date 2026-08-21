@@ -13,6 +13,8 @@
 
 #include <unordered_map>
 
+#include <iostream>
+
 VTK_ABI_NAMESPACE_BEGIN
 
 enum
@@ -43,6 +45,8 @@ const std::unordered_map< std::string, enum_type > EVENT_MAP {
   {"MiddleButtonRelease"        ,vtkCommand::MiddleButtonReleaseEvent},
   {"RightButtonPress"           ,vtkCommand::RightButtonPressEvent},
   {"RightButtonRelease"         ,vtkCommand::RightButtonReleaseEvent},
+  {"Tap"                        ,vtkCommand::TapEvent},
+  {"LongTap"                    ,vtkCommand::LongTapEvent},
   {"KeyPress"                   ,vtkCommand::KeyPressEvent},
   {"KeyDown"                    ,vtkCommand::KeyPressEvent},
   {"KeyUp"                      ,vtkCommand::KeyReleaseEvent},
@@ -131,6 +135,29 @@ bool vtkFixedRemoteInteractionAdapter::ProcessEvent(vtkRenderWindowInteractor* i
       case vtkCommand::LeaveEvent:
         iren->InvokeEvent(eventType, (void*)&event);
         break;
+      case vtkCommand::LongTapEvent:
+      case vtkCommand::TapEvent:
+      {
+        double physicalPosition[2];
+        if (event.contains("position"))
+        {
+          physicalPosition[0] = event.at("position").at("x").get<double>();
+          physicalPosition[1] = event.at("position").at("y").get<double>();
+        }
+        else
+        {
+          physicalPosition[0] = event.at("x").get<double>();
+          physicalPosition[1] = event.at("y").get<double>();
+        }
+        double physicalSize[2] = { event.at("w").get<double>(), event.at("h").get<double>() };
+        int logicalPosition[2];
+        physicalToLogicalPosition(physicalPosition, logicalPosition, physicalSize, iren,
+          devicePixelRatio, devicePixelRatioTolerance);
+
+        iren->SetEventInformation(logicalPosition[0], logicalPosition[1]);
+        iren->InvokeEvent(eventType, (void*)&event);
+        break;
+      }
       case vtkCommand::MouseMoveEvent:
       case vtkCommand::LeftButtonPressEvent:
       case vtkCommand::LeftButtonReleaseEvent:
@@ -252,11 +279,13 @@ bool vtkFixedRemoteInteractionAdapter::ProcessEvent(vtkRenderWindowInteractor* i
         {
           double translation[2] = { event.at("translation").at(0).get<double>(),
             event.at("translation").at(1).get<double>() };
+          std::cout << "Pan (" << eventType << ") : <" << translation[0] << ", " << translation[1] << ">" << std::endl;
           iren->SetTranslation(translation);
         }
         else if (eventType == vtkCommand::StartRotateEvent ||
           eventType == vtkCommand::EndRotateEvent || eventType == vtkCommand::RotateEvent)
         {
+          std::cout << "Rotation (" << eventType << ") event !" << std::endl;
           const double rotation = event.at("rotation").get<double>();
           iren->SetRotation(rotation);
         }
